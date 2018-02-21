@@ -1,0 +1,7 @@
+- sqlalchemy checks kwarg consumption in DefaultEngineStrategy.create
+  - wrapped objects must have the same signature with internal
+  - To create method with a specific signature, we have to `eval` [ref](https://emptysqua.re/blog/copying-a-python-functions-signature/)
+- Dialect.dbapi is not explained in the doc as interface. but
+  - db.engine_create defaults to use DefaultEngineStrategy.create 
+    - may be passed in  `module` parameter
+    - or Dialect.dbapi callable
